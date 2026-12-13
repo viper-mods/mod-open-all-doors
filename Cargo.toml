@@ -1,7 +1,6 @@
 [package]
-# Rename: the package name is also the mod's folder (mods\<name>\) and its log name.
-name = "viper-mod-template"
-description = "Endless stamina on a hotkey: the VIper mod template."
+name = "viper-open-all-doors"
+description = "Unlocks locked world and interior doors near the player in GTA VI, uncaps nearby interiors, and cleanly restores vanilla door states on demand."
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
@@ -10,15 +9,12 @@ publish = false
 [workspace]
 
 [lib]
-# Rename: the DLL is <name>.dll; viper-mod.toml's `dll` must match.
-name = "viper_mod_template"
+name = "viper_open_all_doors"
 crate-type = ["cdylib"]
 
 [dependencies]
-# The VIper framework, pinned by commit. To move to a newer VIper, change both revs and run
-# `cargo update -p viper`.
-viper = { git = "https://github.com/viper-community/viper", rev = "3b3fe10fc8693936a8e95e549f1de589ad4075cd" }
-viper-rt = { git = "https://github.com/viper-community/viper", rev = "3b3fe10fc8693936a8e95e549f1de589ad4075cd" }
+viper = { git = "https://github.com/viper-community/viper", rev = "b871b44ae27c0c0a2e2ed24bb65849f8659314b4" }
+viper-rt = { git = "https://github.com/viper-community/viper", rev = "b871b44ae27c0c0a2e2ed24bb65849f8659314b4" }
 
 [profile.dev]
 panic = "abort"

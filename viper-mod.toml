@@ -1,9 +1,7 @@
 # What the VIper marketplace needs to know about this mod. The version is the one in Cargo.toml.
-# Rename: `id` is the store id (the store's repository is viper-mods/mod-<id>), `dll` is what
-# cargo builds.
-id = "template"
-dll = "viper_mod_template.dll"
-name = "Mod Template"
-description = "Endless stamina on a hotkey (Ctrl+Shift+T, rebindable in Key Bindings), remembered between sessions. The starting point for new VIper mods."
+id = "open-all-doors"
+dll = "viper_open_all_doors.dll"
+name = "Open All Doors"
+description = "Automatically unlocks locked world and interior doors (businesses, houses, apartments, motels, and buildings) near the player without touching non-door props, and uncaps nearby interior proxies so real interiors stream in as you approach. Includes an in-game menu (key assigned in Key Bindings) with live nearby door and interior status, configurable unlock radius (15m / 25m / 40m / 60m), Auto-Unlock and Auto-Uncap toggles, optional auto-nudge for stubborn doors, an optional Respect Mission Locks toggle, manual Swing Open Nearby Doors action, and one-click Restore Vanilla Door States that cleanly reverts every modified door and interior back to its original game state. Note: buildings with real modeled interiors can be entered once unlocked; exterior-only shell props have no interior geometry behind them."
 license = "GPL-3.0-or-later"
 abi = 2
