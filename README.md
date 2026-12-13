@@ -21,3 +21,7 @@ cargo build --release --locked
 ```
 
 Output DLL: `target/x86_64-pc-windows-msvc/release/viper_open_all_doors.dll`.
+
+## Credits
+
+- **jordan23** (`@jordan230747`, [Discord](https://discord.com/users/1187572662147485697)) — original Open All Interior Doors request
