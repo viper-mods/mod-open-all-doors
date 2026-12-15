@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0
+
+- **Unlock Unavailable Interiors** (ON by default): clears unavailable-interior lock flags in `g_MapDataStore` and `CInteriorProxy` across game interiors so locked interiors can stream and be explored, with full restoration when turned off or on Restore/unload.
+- **Sprint Indoors** (ON by default): removes indoor and safehouse slow-walk caps in `CPlayerRestrictionCache` and `CPedMotionData` so you can jog and sprint freely inside buildings.
+- **Allow Weapons Indoors** (OFF by default): lifts safehouse and interior weapon-equip restrictions in `CPlayerRestrictionCache` and keeps weapon controls enabled while inside interiors.
+- Added Launcher Settings UI (`viper_open_all_doors.ui.html`), additional console commands (`doors_unavail`, `doors_sprint`, `doors_weapons`), and optional rebindable actions (`toggle_unavailable_interiors`, `toggle_sprint_indoors`, `toggle_weapons_indoors`).
+
 ## v0.1.0
 
 - Initial release of Open All Doors for GTA VI (1.0.2.1).

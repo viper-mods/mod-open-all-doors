@@ -1,7 +1,7 @@
 [package]
 name = "viper-open-all-doors"
-description = "Unlocks locked world and interior doors near the player in GTA VI, uncaps nearby interiors, and cleanly restores vanilla door states on demand."
-version = "0.1.0"
+description = "Unlocks locked doors and unavailable interiors in GTA VI, uncaps nearby interiors, and optionally lifts indoor sprint and weapon restrictions."
+version = "0.2.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 publish = false

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Open All Doors Settings</title>
+<style>
+  :root {
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hi: rgba(255, 255, 255, 0.18);
+    --text: #f4f6fb;
+    --text-dim: #9aa4bf;
+    --text-muted: #687391;
+    --pink: #ff3e8a;
+    --amber: #ff9a44;
+    --cyan: #22d3ee;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: transparent;
+    color: var(--text);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 2px;
+  }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  .toggle-list { display: flex; flex-direction: column; gap: 11px; }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .toggle-copy strong { display: block; font-size: 13px; font-weight: 600; }
+  .toggle-copy span { font-size: 11.5px; color: var(--text-dim); }
+  .switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+  .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .track {
+    width: 40px; height: 22px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid var(--border-hi);
+    position: relative;
+    transition: background 0.18s ease;
+  }
+  .thumb {
+    position: absolute; top: 2px; left: 2px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #fff;
+    transition: transform 0.18s ease;
+  }
+  .switch input:checked + .track {
+    background: linear-gradient(135deg, var(--pink), var(--amber));
+    border-color: transparent;
+  }
+  .switch input:checked + .track .thumb { transform: translateX(18px); }
+  .radius-group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .radius-btn {
+    padding: 7px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 19, 0.7);
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .radius-btn:hover { border-color: var(--border-hi); color: var(--text); }
+  .radius-btn.active {
+    border-color: rgba(255, 62, 138, 0.65);
+    background: rgba(255, 62, 138, 0.14);
+    color: var(--text);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .btns { display: flex; gap: 8px; }
+  button.primary {
+    background: linear-gradient(135deg, var(--pink), var(--amber));
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 12.5px;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  button.secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    color: var(--text-dim);
+    font-weight: 500;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  button.secondary:hover { color: var(--text); }
+  .status { font-size: 11.5px; color: var(--text-muted); }
+  .status.ok { color: var(--green); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="stack">
+  <div class="card">
+    <div class="section-title">Doors &amp; Interiors</div>
+    <div class="toggle-list">
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <strong>Auto-Unlock Nearby Doors</strong>
+          <span>Continuously unlocks locked doors within radius (cleanly restorable).</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="auto_unlock" checked />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <strong>Auto-Uncap Nearby Interiors</strong>
+          <span>Uncaps and requests streaming for nearby interior proxies as you approach.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="auto_uncap" checked />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <strong>Unlock Unavailable Interiors</strong>
+          <span>Clears map-wide unavailable interior locks so restricted interiors can stream and load.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="unlock_unavailable_interiors" checked />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <strong>Auto-Nudge Doors Open (3 m)</strong>
+          <span>Gently swings unlocked doors ajar when walking right up to stubborn doors.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="auto_push_open" />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <strong>Respect Mission Locks</strong>
+          <span>Skips doors currently locked by an active mission or script owner.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="ignore_mission_doors" />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+    </div>
+    <div style="margin-top: 12px;">
+      <div class="toggle-copy">
+        <strong>Unlock Radius</strong>
+        <span>Proximity scan radius around the player.</span>
+      </div>
+      <div class="radius-group" id="radiusGroup">
+        <button type="button" class="radius-btn" data-idx="0">15 m</button>
+        <button type="button" class="radius-btn active" data-idx="1">25 m</button>
+        <button type="button" class="radius-btn" data-idx="2">40 m</button>
+        <button type="button" class="radius-btn" data-idx="3">60 m</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Indoor Rules</div>
+    <div class="toggle-list">
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <strong>Sprint Indoors</strong>
+          <span>Removes the forced slow-walk cap inside safehouses and interiors so you can jog and sprint freely.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="sprint_indoors" checked />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-copy">
+          <strong>Allow Weapons Indoors</strong>
+          <span>Lifts safehouse and interior weapon-equip restrictions so you can draw and use weapons inside.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="allow_weapons_indoors" />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <span class="status" id="status">Saved to <code>mods/viper-open-all-doors/settings.toml</code></span>
+    <div class="btns">
+      <button type="button" class="secondary" id="resetBtn">Reset Defaults</button>
+      <button type="button" class="primary" id="saveBtn">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const DEFAULTS = {
+    auto_unlock: true,
+    radius_index: 1,
+    auto_uncap: true,
+    unlock_unavailable_interiors: true,
+    sprint_indoors: true,
+    allow_weapons_indoors: false,
+    auto_push_open: false,
+    ignore_mission_doors: false,
+  };
+  let radiusIndex = DEFAULTS.radius_index;
+  let lastParsed = {};
+
+  function setRadius(idx) {
+    radiusIndex = Math.max(0, Math.min(3, Number(idx) || 0));
+    document.querySelectorAll("#radiusGroup .radius-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.idx) === radiusIndex);
+    });
+  }
+
+  document.querySelectorAll("#radiusGroup .radius-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setRadius(Number(btn.dataset.idx)));
+  });
+
+  function applyState(parsed) {
+    lastParsed = parsed || {};
+    const mod = lastParsed.mod || {};
+    $("auto_unlock").checked = mod.auto_unlock !== undefined ? Boolean(mod.auto_unlock) : DEFAULTS.auto_unlock;
+    $("auto_uncap").checked = mod.auto_uncap !== undefined ? Boolean(mod.auto_uncap) : DEFAULTS.auto_uncap;
+    $("unlock_unavailable_interiors").checked =
+      mod.unlock_unavailable_interiors !== undefined
+        ? Boolean(mod.unlock_unavailable_interiors)
+        : DEFAULTS.unlock_unavailable_interiors;
+    $("sprint_indoors").checked = mod.sprint_indoors !== undefined ? Boolean(mod.sprint_indoors) : DEFAULTS.sprint_indoors;
+    $("allow_weapons_indoors").checked =
+      mod.allow_weapons_indoors !== undefined
+        ? Boolean(mod.allow_weapons_indoors)
+        : DEFAULTS.allow_weapons_indoors;
+    $("auto_push_open").checked = mod.auto_push_open !== undefined ? Boolean(mod.auto_push_open) : DEFAULTS.auto_push_open;
+    $("ignore_mission_doors").checked =
+      mod.ignore_mission_doors !== undefined
+        ? Boolean(mod.ignore_mission_doors)
+        : DEFAULTS.ignore_mission_doors;
+    setRadius(mod.radius_index !== undefined ? Number(mod.radius_index) : DEFAULTS.radius_index);
+  }
+
+  function collectParsed() {
+    return {
+      ...lastParsed,
+      mod: {
+        ...(lastParsed.mod || {}),
+        auto_unlock: $("auto_unlock").checked,
+        radius_index: radiusIndex,
+        auto_uncap: $("auto_uncap").checked,
+        unlock_unavailable_interiors: $("unlock_unavailable_interiors").checked,
+        sprint_indoors: $("sprint_indoors").checked,
+        allow_weapons_indoors: $("allow_weapons_indoors").checked,
+        auto_push_open: $("auto_push_open").checked,
+        ignore_mission_doors: $("ignore_mission_doors").checked,
+      },
+    };
+  }
+
+  $("saveBtn").addEventListener("click", () => {
+    if (window.viperMod && window.viperMod.saveParsed) {
+      window.viperMod.saveParsed(collectParsed());
+    }
+    const st = $("status");
+    st.textContent = "Settings applied!";
+    st.className = "status ok";
+    setTimeout(() => {
+      st.innerHTML = "Saved to <code>mods/viper-open-all-doors/settings.toml</code>";
+      st.className = "status";
+    }, 2200);
+  });
+
+  $("resetBtn").addEventListener("click", () => {
+    applyState({ ...lastParsed, mod: { ...DEFAULTS } });
+  });
+
+  applyState({ mod: { ...DEFAULTS } });
+  if (window.viperMod && window.viperMod.onConfig) {
+    window.viperMod.onConfig((_raw, parsed) => applyState(parsed));
+  }
+</script>
+</body>
+</html>

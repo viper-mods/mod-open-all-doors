@@ -23,7 +23,7 @@ source = "git+https://github.com/viper-community/viper?rev=b871b44ae27c0c0a2e2ed
 
 [[package]]
 name = "viper-open-all-doors"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "viper",
  "viper-rt",
